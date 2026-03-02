@@ -1,12 +1,35 @@
 # hb-skill — Heartbeat Monitoring Skill for AI Agents
 
-A [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code/skills) for integrating AI agents and bots with [Tracker.ru](https://tracker.ru) Heartbeat API.
+An [OpenClaw](https://openclaw.ai) / [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill for integrating AI agents and bots with [Tracker.ru](https://tracker.ru) Heartbeat API.
 
 Your agent sends periodic "I'm alive" pings. If a ping is missed — you get notified via Telegram or Email.
 
 ## Installation
 
-### Claude Code (recommended)
+### OpenClaw (recommended)
+
+Install from [ClawHub](https://clawhub.ai):
+
+```bash
+clawhub install tracker-ru/heartbeat-monitoring
+```
+
+Or install manually — clone and copy to your OpenClaw skills directory:
+
+```bash
+git clone https://github.com/tracker-ru/hb-skill.git
+cp -r hb-skill ~/.openclaw/skills/heartbeat-monitoring
+```
+
+After installing, the skill is available as `/heartbeat-monitoring` in OpenClaw.
+
+Verify it's loaded:
+
+```bash
+openclaw skills list --eligible
+```
+
+### Claude Code
 
 Add to your project's `.claude/settings.json`:
 
@@ -20,25 +43,20 @@ Add to your project's `.claude/settings.json`:
 
 Or install globally in `~/.claude/settings.json` to use across all projects.
 
-After adding, the skill is available as `/heartbeat-monitoring` in Claude Code.
+### Manual (any agent)
 
-### Manual
-
-Clone the repo and symlink:
+The skill is a single `SKILL.md` file. Copy it into your agent's skills directory:
 
 ```bash
-git clone https://github.com/tracker-ru/hb-skill.git
-ln -s /path/to/hb-skill ~/.claude/skills/heartbeat-monitoring
-```
+# OpenClaw
+mkdir -p ~/.openclaw/skills/heartbeat-monitoring
+curl -o ~/.openclaw/skills/heartbeat-monitoring/SKILL.md \
+  https://raw.githubusercontent.com/tracker-ru/hb-skill/main/SKILL.md
 
-### Copy SKILL.md
-
-If you don't want to install as a skill, just copy `SKILL.md` into your project's `.claude/skills/heartbeat-monitoring/` directory:
-
-```bash
+# Claude Code
 mkdir -p .claude/skills/heartbeat-monitoring
 curl -o .claude/skills/heartbeat-monitoring/SKILL.md \
-  https://raw.githubusercontent.com/tracker-ru/hb-skill/master/SKILL.md
+  https://raw.githubusercontent.com/tracker-ru/hb-skill/main/SKILL.md
 ```
 
 ## Quick Start
@@ -56,12 +74,14 @@ That's it. If the ping stops coming — you get a Telegram/Email alert.
 
 ## What's Inside
 
-`SKILL.md` contains:
+`SKILL.md` contains everything the agent needs:
 
-- API reference (endpoint, methods, auth modes, response codes)
-- Integration examples (Python, Node.js, Go, Bash/cron)
-- Best practices (retry, timeout, error handling)
-- Pricing and troubleshooting
+- **Quick Start** — one-liner ping command
+- **Setup** — how to create a monitor and get a token
+- **API Reference** — endpoint, HTTP methods, auth modes, response codes, optional message parameter
+- **Integration Examples** — Python, Node.js, Go, Bash/cron, with and without secret
+- **Best Practices** — retry, timeout, error handling, period matching
+- **Troubleshooting** — common errors and fixes
 
 ## Usage Examples
 
@@ -72,7 +92,10 @@ import requests
 
 def run_agent():
     result = do_work()
-    requests.get("https://hb.tracker.ru/ping/{token}", params={"msg": "ok"}, timeout=10)
+    try:
+        requests.get("https://hb.tracker.ru/ping/{token}", params={"msg": "ok"}, timeout=10)
+    except requests.RequestException:
+        pass  # Don't crash the agent if ping fails
 ```
 
 ### Bash / Cron
@@ -108,11 +131,19 @@ See `SKILL.md` for complete documentation with all examples.
 | Basic | 5 | 1 min | — |
 | Pro | 20 | 1 min | — |
 
+## Compatibility
+
+This skill follows the [AgentSkills](https://agent-skills.md) spec and works with:
+
+- **[OpenClaw](https://openclaw.ai)** — via ClawHub or manual install to `~/.openclaw/skills/`
+- **[Claude Code](https://docs.anthropic.com/en/docs/claude-code)** — via `settings.json` or manual copy to `.claude/skills/`
+- **Any agent** supporting SKILL.md format
+
 ## Links
 
 - [Tracker.ru](https://tracker.ru) — monitoring service
 - [Heartbeat documentation](https://tracker.ru/docs/heartbeat-monitoring) — full docs
-- [Issue #148](https://github.com/tracker-ru/web/issues/148) — original task
+- [ClawHub](https://clawhub.ai) — OpenClaw skill registry
 
 ## License
 

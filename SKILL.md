@@ -1,6 +1,7 @@
 ---
 name: heartbeat-monitoring
 description: "Integrate AI agents and bots with Tracker.ru Heartbeat API. Use when building agents that need liveness monitoring, health checks, or scheduled task verification. Triggers on: heartbeat, health check, liveness, ping monitoring, cron monitoring, agent monitoring."
+homepage: https://tracker.ru
 ---
 
 # Heartbeat Monitoring for AI Agents
