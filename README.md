@@ -123,14 +123,6 @@ See `SKILL.md` for complete documentation with all examples.
 | **Rate limit** | 30 requests/min per token |
 | **Response** | `200` OK, `401` bad secret, `404` not found, `429` rate limited |
 
-## Pricing
-
-| Plan | Monitors | Min Period | Price |
-|------|----------|------------|-------|
-| Free | 1 | 5 min | Free |
-| Basic | 5 | 1 min | — |
-| Pro | 20 | 1 min | — |
-
 ## Compatibility
 
 This skill follows the [AgentSkills](https://agent-skills.md) spec and works with:

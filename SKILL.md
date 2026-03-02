@@ -171,14 +171,6 @@ curl -fsS --retry 3 -H "X-Heartbeat-Secret: {secret}" https://hb.tracker.ru/ping
 6. **Use grace period wisely** — if your task takes 1–3 min, set grace to 3 min
 7. **Send diagnostic messages** — version, status, or task result in `msg` param (max 64 chars)
 
-## Pricing
-
-| Plan | Monitors | Min Period |
-|------|----------|------------|
-| Free | 1 | 5 min |
-| Basic | 5 | 1 min |
-| Pro | 20 | 1 min |
-
 ## Troubleshooting
 
 | Problem | Solution |
